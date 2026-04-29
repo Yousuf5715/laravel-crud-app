@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "public/index.php",
+      "use": "vercel-php"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/public/index.php"
+    }
+  ],
+  "env": {
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "APP_URL": "https://your-app-name.vercel.app",
+    "APP_KEY": "base64:YOUR_APP_KEY_HERE",
+    "DB_CONNECTION": "sqlite",
+    "DB_DATABASE": "/tmp/database.sqlite"
+  },
+  "installCommand": "composer install --no-dev --optimize-autoloader",
+  "buildCommand": [
+    "php artisan config:cache",
+    "php artisan route:cache",
+    "php artisan view:cache"
+  ]
+}
